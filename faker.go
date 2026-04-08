@@ -8,69 +8,69 @@ import (
 	"github.com/brianvoe/gofakeit/v7"
 )
 
-type fakerFunc func() interface{}
+type fakerFunc func() any
 
 var exactFieldFakers = map[string]fakerFunc{
-	"id":          func() interface{} { return gofakeit.UUID() },
-	"email":       func() interface{} { return gofakeit.Email() },
-	"firstname":   func() interface{} { return gofakeit.FirstName() },
-	"first_name":  func() interface{} { return gofakeit.FirstName() },
-	"lastname":    func() interface{} { return gofakeit.LastName() },
-	"last_name":   func() interface{} { return gofakeit.LastName() },
-	"name":        func() interface{} { return gofakeit.Name() },
-	"fullname":    func() interface{} { return gofakeit.Name() },
-	"full_name":   func() interface{} { return gofakeit.Name() },
-	"phone":       func() interface{} { return gofakeit.Phone() },
-	"url":         func() interface{} { return gofakeit.URL() },
-	"link":        func() interface{} { return gofakeit.URL() },
-	"href":        func() interface{} { return gofakeit.URL() },
-	"city":        func() interface{} { return gofakeit.City() },
-	"state":       func() interface{} { return gofakeit.State() },
-	"country":     func() interface{} { return gofakeit.Country() },
-	"zip":         func() interface{} { return gofakeit.Zip() },
-	"zipcode":     func() interface{} { return gofakeit.Zip() },
-	"postalcode":  func() interface{} { return gofakeit.Zip() },
-	"postal_code": func() interface{} { return gofakeit.Zip() },
-	"title":       func() interface{} { return gofakeit.Sentence(3) },
-	"description": func() interface{} { return gofakeit.Paragraph(1, 3, 5, " ") },
-	"body":        func() interface{} { return gofakeit.Paragraph(1, 3, 5, " ") },
-	"content":     func() interface{} { return gofakeit.Paragraph(1, 3, 5, " ") },
-	"text":        func() interface{} { return gofakeit.Paragraph(1, 3, 5, " ") },
-	"bio":         func() interface{} { return gofakeit.Paragraph(1, 3, 5, " ") },
-	"summary":     func() interface{} { return gofakeit.Paragraph(1, 3, 5, " ") },
-	"username":    func() interface{} { return gofakeit.Username() },
-	"user_name":   func() interface{} { return gofakeit.Username() },
-	"avatar": func() interface{} {
+	"id":          func() any { return gofakeit.UUID() },
+	"email":       func() any { return gofakeit.Email() },
+	"firstname":   func() any { return gofakeit.FirstName() },
+	"first_name":  func() any { return gofakeit.FirstName() },
+	"lastname":    func() any { return gofakeit.LastName() },
+	"last_name":   func() any { return gofakeit.LastName() },
+	"name":        func() any { return gofakeit.Name() },
+	"fullname":    func() any { return gofakeit.Name() },
+	"full_name":   func() any { return gofakeit.Name() },
+	"phone":       func() any { return gofakeit.Phone() },
+	"url":         func() any { return gofakeit.URL() },
+	"link":        func() any { return gofakeit.URL() },
+	"href":        func() any { return gofakeit.URL() },
+	"city":        func() any { return gofakeit.City() },
+	"state":       func() any { return gofakeit.State() },
+	"country":     func() any { return gofakeit.Country() },
+	"zip":         func() any { return gofakeit.Zip() },
+	"zipcode":     func() any { return gofakeit.Zip() },
+	"postalcode":  func() any { return gofakeit.Zip() },
+	"postal_code": func() any { return gofakeit.Zip() },
+	"title":       func() any { return gofakeit.Sentence(3) },
+	"description": func() any { return gofakeit.Paragraph(1, 3, 5, " ") },
+	"body":        func() any { return gofakeit.Paragraph(1, 3, 5, " ") },
+	"content":     func() any { return gofakeit.Paragraph(1, 3, 5, " ") },
+	"text":        func() any { return gofakeit.Paragraph(1, 3, 5, " ") },
+	"bio":         func() any { return gofakeit.Paragraph(1, 3, 5, " ") },
+	"summary":     func() any { return gofakeit.Paragraph(1, 3, 5, " ") },
+	"username":    func() any { return gofakeit.Username() },
+	"user_name":   func() any { return gofakeit.Username() },
+	"avatar": func() any {
 		return fmt.Sprintf("https://picsum.photos/seed/%s/640/480", gofakeit.UUID()[:8])
 	},
-	"image": func() interface{} {
+	"image": func() any {
 		return fmt.Sprintf("https://picsum.photos/seed/%s/640/480", gofakeit.UUID()[:8])
 	},
-	"photo": func() interface{} {
+	"photo": func() any {
 		return fmt.Sprintf("https://picsum.photos/seed/%s/640/480", gofakeit.UUID()[:8])
 	},
-	"picture": func() interface{} {
+	"picture": func() any {
 		return fmt.Sprintf("https://picsum.photos/seed/%s/640/480", gofakeit.UUID()[:8])
 	},
-	"color":        func() interface{} { return gofakeit.HexColor() },
-	"company":      func() interface{} { return gofakeit.Company() },
-	"organization": func() interface{} { return gofakeit.Company() },
-	"jobtitle":     func() interface{} { return gofakeit.JobTitle() },
-	"job_title":    func() interface{} { return gofakeit.JobTitle() },
-	"job":          func() interface{} { return gofakeit.JobTitle() },
-	"latitude":     func() interface{} { return gofakeit.Latitude() },
-	"lat":          func() interface{} { return gofakeit.Latitude() },
-	"longitude":    func() interface{} { return gofakeit.Longitude() },
-	"lng":          func() interface{} { return gofakeit.Longitude() },
-	"lon":          func() interface{} { return gofakeit.Longitude() },
-	"ip":           func() interface{} { return gofakeit.IPv4Address() },
-	"ipaddress":    func() interface{} { return gofakeit.IPv4Address() },
-	"ip_address":   func() interface{} { return gofakeit.IPv4Address() },
-	"useragent":    func() interface{} { return gofakeit.UserAgent() },
-	"user_agent":   func() interface{} { return gofakeit.UserAgent() },
-	"amount":       func() interface{} { return gofakeit.Price(1, 1000) },
-	"cost":         func() interface{} { return gofakeit.Price(1, 1000) },
-	"currency":     func() interface{} { return gofakeit.CurrencyShort() },
+	"color":        func() any { return gofakeit.HexColor() },
+	"company":      func() any { return gofakeit.Company() },
+	"organization": func() any { return gofakeit.Company() },
+	"jobtitle":     func() any { return gofakeit.JobTitle() },
+	"job_title":    func() any { return gofakeit.JobTitle() },
+	"job":          func() any { return gofakeit.JobTitle() },
+	"latitude":     func() any { return gofakeit.Latitude() },
+	"lat":          func() any { return gofakeit.Latitude() },
+	"longitude":    func() any { return gofakeit.Longitude() },
+	"lng":          func() any { return gofakeit.Longitude() },
+	"lon":          func() any { return gofakeit.Longitude() },
+	"ip":           func() any { return gofakeit.IPv4Address() },
+	"ipaddress":    func() any { return gofakeit.IPv4Address() },
+	"ip_address":   func() any { return gofakeit.IPv4Address() },
+	"useragent":    func() any { return gofakeit.UserAgent() },
+	"user_agent":   func() any { return gofakeit.UserAgent() },
+	"amount":       func() any { return gofakeit.Price(1, 1000) },
+	"cost":         func() any { return gofakeit.Price(1, 1000) },
+	"currency":     func() any { return gofakeit.CurrencyShort() },
 }
 
 type suffixMatcher struct {
@@ -79,12 +79,12 @@ type suffixMatcher struct {
 }
 
 var suffixFieldFakers = []suffixMatcher{
-	{"id", func() interface{} { return gofakeit.UUID() }},
-	{"email", func() interface{} { return gofakeit.Email() }},
-	{"url", func() interface{} { return gofakeit.URL() }},
-	{"color", func() interface{} { return gofakeit.HexColor() }},
-	{"count", func() interface{} { return gofakeit.Number(0, 100) }},
-	{"at", func() interface{} { return gofakeit.Date().Format(time.RFC3339) }},
+	{"id", func() any { return gofakeit.UUID() }},
+	{"email", func() any { return gofakeit.Email() }},
+	{"url", func() any { return gofakeit.URL() }},
+	{"color", func() any { return gofakeit.HexColor() }},
+	{"count", func() any { return gofakeit.Number(0, 100) }},
+	{"at", func() any { return gofakeit.Date().Format(time.RFC3339) }},
 }
 
 type containsMatcher struct {
@@ -93,26 +93,26 @@ type containsMatcher struct {
 }
 
 var containsFieldFakers = []containsMatcher{
-	{"phone", func() interface{} { return gofakeit.Phone() }},
-	{"image", func() interface{} {
+	{"phone", func() any { return gofakeit.Phone() }},
+	{"image", func() any {
 		return fmt.Sprintf("https://picsum.photos/seed/%s/640/480", gofakeit.UUID()[:8])
 	}},
-	{"avatar", func() interface{} {
+	{"avatar", func() any {
 		return fmt.Sprintf("https://picsum.photos/seed/%s/640/480", gofakeit.UUID()[:8])
 	}},
-	{"price", func() interface{} { return gofakeit.Price(1, 1000) }},
-	{"date", func() interface{} { return gofakeit.Date().Format(time.RFC3339) }},
-	{"time", func() interface{} { return gofakeit.Date().Format(time.RFC3339) }},
+	{"price", func() any { return gofakeit.Price(1, 1000) }},
+	{"date", func() any { return gofakeit.Date().Format(time.RFC3339) }},
+	{"time", func() any { return gofakeit.Date().Format(time.RFC3339) }},
 }
 
-func fakeScalarValue(fieldName string, typeName string) interface{} {
+func fakeScalarValue(fieldName string, typeName string) any {
 	if value, ok := fakeByFieldName(fieldName, typeName); ok {
 		return value
 	}
 	return fakeByTypeName(typeName)
 }
 
-func fakeByFieldName(fieldName string, typeName string) (interface{}, bool) {
+func fakeByFieldName(fieldName string, typeName string) (any, bool) {
 	lower := strings.ToLower(fieldName)
 
 	if faker, ok := exactFieldFakers[lower]; ok {
@@ -141,7 +141,7 @@ func fakeByFieldName(fieldName string, typeName string) (interface{}, bool) {
 	return nil, false
 }
 
-func fakeByTypeName(typeName string) interface{} {
+func fakeByTypeName(typeName string) any {
 	switch typeName {
 	case "String":
 		return gofakeit.Sentence(5)
@@ -158,7 +158,7 @@ func fakeByTypeName(typeName string) interface{} {
 	case "Time":
 		return gofakeit.Date().Format("15:04:05")
 	case "JSON", "JSONObject", "Map":
-		return map[string]interface{}{"key": gofakeit.Word(), "value": gofakeit.Word()}
+		return map[string]any{"key": gofakeit.Word(), "value": gofakeit.Word()}
 	default:
 		return gofakeit.Word()
 	}

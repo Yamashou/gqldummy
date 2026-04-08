@@ -126,7 +126,7 @@ func runServe(arguments []string) {
 type graphQLRequest struct {
 	Query         string                 `json:"query"`
 	OperationName string                 `json:"operationName"`
-	Variables     map[string]interface{} `json:"variables"`
+	Variables     map[string]any `json:"variables"`
 }
 
 func handleGraphQL(schema *graphql.Schema) http.HandlerFunc {

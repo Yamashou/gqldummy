@@ -13,34 +13,34 @@ import (
 )
 
 var dummyFakers = map[string]fakerFunc{
-	"name":       func() interface{} { return gofakeit.Name() },
-	"first_name": func() interface{} { return gofakeit.FirstName() },
-	"last_name":  func() interface{} { return gofakeit.LastName() },
-	"email":      func() interface{} { return gofakeit.Email() },
-	"phone":      func() interface{} { return gofakeit.Phone() },
-	"username":   func() interface{} { return gofakeit.Username() },
-	"url":        func() interface{} { return gofakeit.URL() },
-	"uuid":       func() interface{} { return gofakeit.UUID() },
-	"city":       func() interface{} { return gofakeit.City() },
-	"state":      func() interface{} { return gofakeit.State() },
-	"country":    func() interface{} { return gofakeit.Country() },
-	"zip":        func() interface{} { return gofakeit.Zip() },
-	"latitude":   func() interface{} { return gofakeit.Latitude() },
-	"longitude":  func() interface{} { return gofakeit.Longitude() },
-	"company":    func() interface{} { return gofakeit.Company() },
-	"job_title":  func() interface{} { return gofakeit.JobTitle() },
-	"sentence":   func() interface{} { return gofakeit.Sentence(5) },
-	"paragraph":  func() interface{} { return gofakeit.Paragraph(1, 3, 5, " ") },
-	"date":       func() interface{} { return gofakeit.Date().Format(time.RFC3339) },
-	"image": func() interface{} {
+	"name":       func() any { return gofakeit.Name() },
+	"first_name": func() any { return gofakeit.FirstName() },
+	"last_name":  func() any { return gofakeit.LastName() },
+	"email":      func() any { return gofakeit.Email() },
+	"phone":      func() any { return gofakeit.Phone() },
+	"username":   func() any { return gofakeit.Username() },
+	"url":        func() any { return gofakeit.URL() },
+	"uuid":       func() any { return gofakeit.UUID() },
+	"city":       func() any { return gofakeit.City() },
+	"state":      func() any { return gofakeit.State() },
+	"country":    func() any { return gofakeit.Country() },
+	"zip":        func() any { return gofakeit.Zip() },
+	"latitude":   func() any { return gofakeit.Latitude() },
+	"longitude":  func() any { return gofakeit.Longitude() },
+	"company":    func() any { return gofakeit.Company() },
+	"job_title":  func() any { return gofakeit.JobTitle() },
+	"sentence":   func() any { return gofakeit.Sentence(5) },
+	"paragraph":  func() any { return gofakeit.Paragraph(1, 3, 5, " ") },
+	"date":       func() any { return gofakeit.Date().Format(time.RFC3339) },
+	"image": func() any {
 		return fmt.Sprintf("https://picsum.photos/seed/%s/640/480", gofakeit.UUID()[:8])
 	},
-	"color":      func() interface{} { return gofakeit.HexColor() },
-	"ip":         func() interface{} { return gofakeit.IPv4Address() },
-	"price":      func() interface{} { return gofakeit.Price(1, 1000) },
-	"currency":   func() interface{} { return gofakeit.CurrencyShort() },
-	"user_agent": func() interface{} { return gofakeit.UserAgent() },
-	"bool":       func() interface{} { return gofakeit.Bool() },
+	"color":      func() any { return gofakeit.HexColor() },
+	"ip":         func() any { return gofakeit.IPv4Address() },
+	"price":      func() any { return gofakeit.Price(1, 1000) },
+	"currency":   func() any { return gofakeit.CurrencyShort() },
+	"user_agent": func() any { return gofakeit.UserAgent() },
+	"bool":       func() any { return gofakeit.Bool() },
 }
 
 type directiveHelpEntry struct {
@@ -202,7 +202,7 @@ func buildDummyDirectives() []*graphql.Directive {
 	return directives
 }
 
-func queryDirectiveFakeValue(directives []*goast.Directive) (interface{}, bool) {
+func queryDirectiveFakeValue(directives []*goast.Directive) (any, bool) {
 	for _, directive := range directives {
 		directiveName := directive.Name.Value
 		if !strings.HasPrefix(directiveName, "dummy") {
@@ -241,7 +241,7 @@ func queryDirectiveFakeValue(directives []*goast.Directive) (interface{}, bool) 
 	return nil, false
 }
 
-func resolveCustomDirective(directive *goast.Directive) (interface{}, bool) {
+func resolveCustomDirective(directive *goast.Directive) (any, bool) {
 	valueArgument := findQueryArgument(directive.Arguments, "value")
 	if valueArgument == nil || valueArgument.Value == nil {
 		return nil, false
@@ -253,7 +253,7 @@ func resolveCustomDirective(directive *goast.Directive) (interface{}, bool) {
 	return customValue, true
 }
 
-func resolveGenericDummyQuery(directive *goast.Directive) (interface{}, bool) {
+func resolveGenericDummyQuery(directive *goast.Directive) (any, bool) {
 	typeArgument := findQueryArgument(directive.Arguments, "type")
 	if typeArgument == nil || typeArgument.Value == nil {
 		return nil, false

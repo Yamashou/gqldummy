@@ -131,7 +131,7 @@ func (builder *schemaBuilder) buildObjectFields(definition *ast.Definition) grap
 			Type:        builder.convertOutputType(capturedField.Type),
 			Description: capturedField.Description,
 			Args:        builder.buildArguments(capturedField.Arguments),
-			Resolve: func(params graphql.ResolveParams) (interface{}, error) {
+			Resolve: func(params graphql.ResolveParams) (any, error) {
 				var queryDirectives []*goast.Directive
 				if len(params.Info.FieldASTs) > 0 {
 					queryDirectives = params.Info.FieldASTs[0].Directives
@@ -223,7 +223,7 @@ func (builder *schemaBuilder) getOrBuildInterface(name string) *graphql.Interfac
 			return builder.buildObjectFields(definition)
 		}),
 		ResolveType: func(params graphql.ResolveTypeParams) *graphql.Object {
-			if valueMap, ok := params.Value.(map[string]interface{}); ok {
+			if valueMap, ok := params.Value.(map[string]any); ok {
 				if typeName, ok := valueMap["__typename"].(string); ok {
 					return builder.objectTypes[typeName]
 				}
@@ -260,7 +260,7 @@ func (builder *schemaBuilder) getOrBuildUnion(name string) *graphql.Union {
 		Description: definition.Description,
 		Types:       memberTypes,
 		ResolveType: func(params graphql.ResolveTypeParams) *graphql.Object {
-			if valueMap, ok := params.Value.(map[string]interface{}); ok {
+			if valueMap, ok := params.Value.(map[string]any); ok {
 				if typeName, ok := valueMap["__typename"].(string); ok {
 					return builder.objectTypes[typeName]
 				}
@@ -282,13 +282,13 @@ func (builder *schemaBuilder) getOrBuildScalar(name string) *graphql.Scalar {
 
 	scalarType := graphql.NewScalar(graphql.ScalarConfig{
 		Name: name,
-		Serialize: func(value interface{}) interface{} {
+		Serialize: func(value any) any {
 			return value
 		},
-		ParseValue: func(value interface{}) interface{} {
+		ParseValue: func(value any) any {
 			return value
 		},
-		ParseLiteral: func(valueAST goast.Value) interface{} {
+		ParseLiteral: func(valueAST goast.Value) any {
 			return valueAST.GetValue()
 		},
 	})
@@ -446,12 +446,12 @@ func (builder *schemaBuilder) buildArguments(argumentDefinitions ast.ArgumentDef
 
 // --- Resolver ---
 
-func (builder *schemaBuilder) resolveFieldValue(fieldDefinition *ast.FieldDefinition, queryDirectives []*goast.Directive) interface{} {
+func (builder *schemaBuilder) resolveFieldValue(fieldDefinition *ast.FieldDefinition, queryDirectives []*goast.Directive) any {
 	fieldType := fieldDefinition.Type
 
 	if fieldType.Elem != nil {
 		listSize := queryDirectiveListSize(queryDirectives, builder.listSize)
-		items := make([]interface{}, listSize)
+		items := make([]any, listSize)
 		for i := range items {
 			items[i] = builder.resolveElementValue(fieldDefinition, queryDirectives, fieldType.Elem)
 		}
@@ -461,9 +461,9 @@ func (builder *schemaBuilder) resolveFieldValue(fieldDefinition *ast.FieldDefini
 	return builder.resolveElementValue(fieldDefinition, queryDirectives, fieldType)
 }
 
-func (builder *schemaBuilder) resolveElementValue(fieldDefinition *ast.FieldDefinition, queryDirectives []*goast.Directive, fieldType *ast.Type) interface{} {
+func (builder *schemaBuilder) resolveElementValue(fieldDefinition *ast.FieldDefinition, queryDirectives []*goast.Directive, fieldType *ast.Type) any {
 	if fieldType.Elem != nil {
-		items := make([]interface{}, builder.listSize)
+		items := make([]any, builder.listSize)
 		for i := range items {
 			items[i] = builder.resolveElementValue(fieldDefinition, queryDirectives, fieldType.Elem)
 		}
@@ -480,14 +480,14 @@ func (builder *schemaBuilder) resolveElementValue(fieldDefinition *ast.FieldDefi
 	return builder.resolveCompositeValue(definition)
 }
 
-func (builder *schemaBuilder) resolveScalarValue(fieldName string, typeName string, queryDirectives []*goast.Directive) interface{} {
+func (builder *schemaBuilder) resolveScalarValue(fieldName string, typeName string, queryDirectives []*goast.Directive) any {
 	if value, ok := queryDirectiveFakeValue(queryDirectives); ok {
 		return value
 	}
 	return fakeScalarValue(fieldName, typeName)
 }
 
-func (builder *schemaBuilder) resolveCompositeValue(definition *ast.Definition) interface{} {
+func (builder *schemaBuilder) resolveCompositeValue(definition *ast.Definition) any {
 	switch definition.Kind {
 	case ast.Enum:
 		if len(definition.EnumValues) > 0 {
@@ -497,22 +497,22 @@ func (builder *schemaBuilder) resolveCompositeValue(definition *ast.Definition) 
 		return nil
 
 	case ast.Object:
-		return map[string]interface{}{}
+		return map[string]any{}
 
 	case ast.Union:
 		if len(definition.Types) > 0 {
 			index := gofakeit.Number(0, len(definition.Types)-1)
-			return map[string]interface{}{"__typename": definition.Types[index]}
+			return map[string]any{"__typename": definition.Types[index]}
 		}
-		return map[string]interface{}{}
+		return map[string]any{}
 
 	case ast.Interface:
 		possibleTypes := builder.astSchema.PossibleTypes[definition.Name]
 		if len(possibleTypes) > 0 {
 			index := gofakeit.Number(0, len(possibleTypes)-1)
-			return map[string]interface{}{"__typename": possibleTypes[index].Name}
+			return map[string]any{"__typename": possibleTypes[index].Name}
 		}
-		return map[string]interface{}{}
+		return map[string]any{}
 
 	default:
 		return fakeScalarValue(definition.Name, definition.Name)
