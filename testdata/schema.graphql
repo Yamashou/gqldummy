@@ -1,0 +1,54 @@
+type Query {
+  user(id: ID!): User
+  users(limit: Int = 10): [User!]!
+  post(id: ID!): Post
+  search(query: String!): [SearchResult!]!
+}
+
+type Mutation {
+  createUser(input: CreateUserInput!): User!
+  updateUser(id: ID!, input: UpdateUserInput!): User!
+}
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  age: Int
+  username: String!
+  avatar: String
+  bio: String
+  company: String
+  posts: [Post!]!
+  createdAt: String!
+}
+
+type Post {
+  id: ID!
+  title: String!
+  body: String!
+  author: User!
+  tags: [String!]!
+  status: PostStatus!
+  createdAt: String!
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+union SearchResult = User | Post
+
+input CreateUserInput {
+  name: String!
+  email: String!
+  age: Int
+}
+
+input UpdateUserInput {
+  name: String
+  email: String
+  age: Int
+}
